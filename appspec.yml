@@ -1,0 +1,17 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /var/www/html
+permissions:
+  - object: /var/www/html
+    owner: apache
+    group: apache
+    type:
+      - directory
+      - file
+hooks:
+  AfterInstall:
+    - location: scripts/restart_apache.sh
+      timeout: 60
+      runas: root
